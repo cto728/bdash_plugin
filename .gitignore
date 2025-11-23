@@ -1,0 +1,20 @@
+# Build outputs and artifacts
+build/
+*.jar
+*.war
+*.ear
+
+# Gradle caches
+.gradle/
+**/build/
+
+# IDE/editor
+*.iml
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS cruft
+.DS_Store
+Thumbs.db

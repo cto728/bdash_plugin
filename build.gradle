@@ -1,0 +1,37 @@
+apply plugin: 'java'
+
+// Group and version of this plugin. Adjust as needed.
+group = 'com.bdash'
+version = '1.0.0'
+
+sourceCompatibility = JavaVersion.VERSION_11
+targetCompatibility = JavaVersion.VERSION_11
+
+repositories {
+    mavenCentral()
+    // RuneLite API repository for compileOnly dependency
+    maven { url "https://repo.runelite.net" }
+}
+
+dependencies {
+    // RuneLite API for compile time (provided by the client at runtime)
+    compileOnly 'net.runelite:client:1.10.0'
+    
+    // (Optional) tests
+    testCompile 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    // Ensure bytecode targets Java 11
+    if (it.options.hasProperty('release')) {
+        it.options.release = 11
+    }
+}
+
+// Include plugin metadata in the JAR
+jar {
+    from("src/main/resources") {
+        include "runelite-plugin.properties"
+    }
+}

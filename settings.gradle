@@ -1,0 +1,2 @@
+// Define the name of the root project. This value influences the output JAR name.
+rootProject.name = 'bdash-telemetry-plugin'
